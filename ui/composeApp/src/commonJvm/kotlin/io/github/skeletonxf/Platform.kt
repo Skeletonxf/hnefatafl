@@ -7,6 +7,7 @@ enum class HeaderAlignment {
 interface Platform {
     val name: String
     val headerAlignment: HeaderAlignment
+    val loggingEnabled: Boolean
 }
 
 expect fun getPlatform(): Platform

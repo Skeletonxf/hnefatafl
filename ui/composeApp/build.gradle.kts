@@ -77,6 +77,7 @@ android {
         applicationId = "io.github.skeletonxf.hnefatafl"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
+        // NB: Must be kept in sync with FDroid metadata and corresponding version tag
         versionCode = 1
         versionName = "1.0"
     }
@@ -89,6 +90,9 @@ android {
         getByName("release") {
             isMinifyEnabled = false
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

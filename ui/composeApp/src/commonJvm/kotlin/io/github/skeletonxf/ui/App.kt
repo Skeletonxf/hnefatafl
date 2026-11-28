@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import io.github.skeletonxf.logging.ForestLogger
 import io.github.skeletonxf.logging.Log
 import io.github.skeletonxf.logging.LogLevel
+import io.github.skeletonxf.logging.LoggingConfiguration
 import io.github.skeletonxf.logging.PrintLogger
 import io.github.skeletonxf.logging.Tree
 import io.github.skeletonxf.logging.TreeIdentifier
@@ -40,7 +41,7 @@ import java.nio.file.Paths
 val localBackgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
 data class Environment(
-    val forestLogger: ForestLogger,
+    val forestLogger: ForestLogger?,
     val filePaths: FilePaths,
     val settings: Settings,
 ) {
@@ -62,9 +63,7 @@ data class Environment(
 }
 
 fun setup(filePaths: FilePaths): Environment {
-    Log.add(PrintLogger())
-    val forest = ForestLogger()
-    Log.add(forest)
+    val forest = LoggingConfiguration.setup()
     return Environment(
         forestLogger = forest,
         filePaths = filePaths,
@@ -77,8 +76,8 @@ fun App(environment: Environment) {
     val forest = environment.forestLogger
     Root(
         environment = environment,
-        timber = forest.timber.collectAsState().value,
-        onDismiss = forest::dismiss,
+        timber = forest?.timber?.collectAsState()?.value ?: listOf(),
+        onDismiss = forest?.let { it::dismiss } ?: {},
     )
 }
 
