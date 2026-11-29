@@ -1,12 +1,15 @@
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,10 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.skeletonxf.ui.theme.PreviewSurface
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.skeletonxf.links.Links
 import io.github.skeletonxf.ui.Res
 import io.github.skeletonxf.ui.restart
 import io.github.skeletonxf.ui.strings.LocalStrings
@@ -231,4 +236,20 @@ fun TitleHeaderPreview() = PreviewSurface {
         title = { Text("Title header") },
         modifier = Modifier.width(300.dp)
     )
+}
+
+@Composable
+fun ReportBugButton(modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current.component
+    val uriHandler = LocalUriHandler.current
+    TextButton(
+        onClick = { uriHandler.openUri(Links.bugReport) },
+        modifier = modifier,
+        colors = ButtonDefaults.textButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
+    ) {
+        Text(text = strings.reportBug)
+    }
 }

@@ -1,5 +1,6 @@
 package io.github.skeletonxf.ui.game
 
+import ReportBugButton
 import TooltipIconButton
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -32,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,6 +54,7 @@ import io.github.skeletonxf.data.Winner
 import io.github.skeletonxf.ffi.GameStateHandle
 import io.github.skeletonxf.functions.then
 import io.github.skeletonxf.getPlatform
+import io.github.skeletonxf.links.Links
 import io.github.skeletonxf.ui.Res
 import io.github.skeletonxf.ui.close
 import io.github.skeletonxf.ui.localBackgroundScope
@@ -251,6 +254,7 @@ fun FatalError(
     modifier: Modifier = Modifier
 ) {
     val strings = LocalStrings.current.game
+
     Column(
         modifier = modifier,
     ) {
@@ -273,6 +277,8 @@ fun FatalError(
                 Text(text = strings.mainMenu)
             }
         }
+        Spacer(Modifier.height(16.dp))
+        ReportBugButton()
     }
 }
 

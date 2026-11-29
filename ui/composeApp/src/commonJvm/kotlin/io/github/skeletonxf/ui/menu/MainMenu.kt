@@ -1,5 +1,6 @@
 package io.github.skeletonxf.ui.menu
 
+import ReportBugButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.skeletonxf.data.Configuration
@@ -40,6 +42,7 @@ import io.github.skeletonxf.ui.icon
 import io.github.skeletonxf.ui.strings.LocalChangeStrings
 import io.github.skeletonxf.ui.strings.LocalStrings
 import io.github.skeletonxf.ui.strings.locales
+import io.github.skeletonxf.ui.theme.PreviewSurface
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -97,15 +100,20 @@ fun MainMenu(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        TextButton(
-            onClick = onCredits,
+        Row(
             modifier = Modifier.padding(horizontal = 8.dp),
-            colors = ButtonDefaults.textButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(text = strings.credits)
+            TextButton(
+                onClick = onCredits,
+                colors = ButtonDefaults.textButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+            ) {
+                Text(text = strings.credits)
+            }
+            ReportBugButton()
         }
         Box(modifier = Modifier.padding(horizontal = 8.dp)) {
             LanguagePicker()
@@ -154,4 +162,15 @@ fun MainMenu(
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun MainMenuPreview() = PreviewSurface {
+    MainMenu(
+        onNewGame = {},
+        onVersusComputer = {},
+        onTutorial = {},
+        onCredits = {},
+    )
 }

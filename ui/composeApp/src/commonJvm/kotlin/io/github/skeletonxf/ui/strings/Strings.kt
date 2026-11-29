@@ -84,6 +84,7 @@ data class Strings(
         val ok: String = "OK",
         val back: String = "Back",
         val cancel: String = "Cancel",
+        val reportBug: String = "Report bug",
     )
 
     enum class Type {
@@ -158,6 +159,7 @@ private val castilianSpanish = Strings(
         ok = "OK",
         back = "Volver",
         cancel = "Cancelar",
+        reportBug = "Informar error",
     )
 )
 
