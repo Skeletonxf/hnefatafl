@@ -48,13 +48,17 @@ sealed interface Route: NavKey {
         val license: LicenseDetail,
     ) : Route
 
+    // We need to use a data class here so rotating the screen doesn't
+    // change the identity of the back stack entry the tutorial's view model
+    // has scoped the tutorial state to.
     @Serializable
     data object Tutorial : Route
 
-    // We must use class here not data class so that a new instance causes recomposition
-    // when restarting the game.
+    // We need to use a data class here so rotating the screen doesn't
+    // change the identity of the back stack entry the game's view model
+    // has scoped the game state to.
     @Serializable
-    class Game(
+    data class Game(
         val configuration: Configuration,
     ) : Route
 
