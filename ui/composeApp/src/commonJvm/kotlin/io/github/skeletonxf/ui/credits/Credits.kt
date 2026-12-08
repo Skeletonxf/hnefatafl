@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.skeletonxf.credits.AndroidCredits
 import io.github.skeletonxf.credits.CombinedCredits
 import io.github.skeletonxf.credits.Credits
+import io.github.skeletonxf.credits.IconCredits
 import io.github.skeletonxf.credits.Library
 import io.github.skeletonxf.credits.RustCredits
 import io.github.skeletonxf.data.KResult
@@ -97,7 +98,8 @@ class CreditsViewModel: ViewModel() {
         credits = CombinedCredits(
             credits = listOf(
                 AndroidCredits(ioDispatcher = Dispatchers.IO),
-                RustCredits(ioDispatcher = Dispatchers.IO)
+                RustCredits(ioDispatcher = Dispatchers.IO),
+                IconCredits,
             )
         )
     )

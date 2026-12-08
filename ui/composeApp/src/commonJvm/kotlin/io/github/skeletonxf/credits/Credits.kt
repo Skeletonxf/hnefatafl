@@ -25,8 +25,25 @@ class RustCredits(
     }
 }
 
+/**
+ * Required due to use of the restart and close svg icons from Google Fonts
+ * used under the Apache 2.0 license.
+ */
+data object IconCredits : Credits {
+    override suspend fun getLibraries() = KResult.Ok(
+        listOf(
+            Library(
+                name = "Google Fonts",
+                identifier = "material-symbols-&-icons",
+                url = "https://fonts.google.com/icons",
+                licenses = listOf(License.apache),
+            )
+        )
+    )
+}
+
 class CombinedCredits(
-    val credits: List<Credits>
+    val credits: List<Credits>,
 ) : Credits {
     override suspend fun getLibraries(): KResult<List<Library>, Throwable> {
         val libraries = credits.map { credits -> credits.getLibraries() }
@@ -43,5 +60,3 @@ class CombinedCredits(
         }
     }
 }
-
-// TODO: SVG icon credits

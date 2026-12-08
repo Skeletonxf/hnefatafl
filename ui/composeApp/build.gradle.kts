@@ -52,8 +52,6 @@ kotlin {
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(project(":bindings"))
-            // Will also need to credit Google Fonts when adding licences viewer.
-            // The close and restart assets are under Apache-2
         }
         commonJvmTest.dependencies {
             implementation(libs.kotlin.test)

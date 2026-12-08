@@ -91,7 +91,14 @@ data class Library(
 data class License(
     val name: String,
     val text: String,
-)
+) {
+    companion object {
+        val apache = License(
+            name = "Apache License 2.0",
+            text = apacheLicenseText,
+        )
+    }
+}
 
 @Serializable
 private data class GradleLibrary(
