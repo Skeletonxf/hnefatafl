@@ -10,7 +10,7 @@ Repo: https://github.com/Skeletonxf/hnefatafl
 Builds:
   - versionName: '1.0'
     versionCode: 1
-    commit: f176f3210c71efeddd42047c422f2a22452a15a6
+    commit: ab1d6effaf14899df0f97b5a4d287dea40b92b47
     subdir: ui/composeApp
     gradle:
       - yes
