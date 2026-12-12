@@ -17,8 +17,9 @@ Builds:
     sudo:
       - apt-get update
       - apt-get install -y gcc libc6-dev rustup
-    build:
-      - rustup show
+    prebuild:
+      - rustup default $(sed -n -E 's/channel = "(.*)"/\1/p' ../../rust-toolchain.toml)
+      - rustup target add aarch64-linux-android x86_64-linux-android
     ndk: r28c
 
 UpdateCheckMode: Tags ^v[0-9](\.[0-9])?$
