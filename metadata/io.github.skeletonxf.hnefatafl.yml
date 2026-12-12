@@ -18,7 +18,7 @@ Builds:
       - apt-get update
       - apt-get install -y gcc libc6-dev rustup
     build:
-      - rustup toolchain install
+      - rustup show
     ndk: r28c
 
 UpdateCheckMode: Tags ^v[0-9](\.[0-9])?$
