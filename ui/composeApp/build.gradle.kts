@@ -70,7 +70,7 @@ kotlin {
 android {
     namespace = "io.github.skeletonxf"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
-    ndkVersion = "28.2.13676358"
+    ndkVersion = libs.versions.android.ndkVersion.get()
 
     defaultConfig {
         applicationId = "io.github.skeletonxf.hnefatafl"

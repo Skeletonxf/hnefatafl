@@ -25,6 +25,7 @@ kotlin {
 android {
     namespace = "uniffi.hnefatafl"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    ndkVersion = libs.versions.android.ndkVersion.get()
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
