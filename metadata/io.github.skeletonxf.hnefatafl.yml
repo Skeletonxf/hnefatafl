@@ -1,7 +1,10 @@
 Categories:
   - Board Game
 License: AGPL-3.0-or-later
+AuthorName: Skeletonxf
+AuthorEmail: skeletonxf@gmail.com
 SourceCode: https://github.com/Skeletonxf/hnefatafl
+IssueTracker: https://github.com/Skeletonxf/hnefatafl/issues
 
 RepoType: git
 Repo: https://github.com/Skeletonxf/hnefatafl
