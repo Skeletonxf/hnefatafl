@@ -97,9 +97,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 // Open issue on Gobley's proguard rules not being inherited properly
                 // https://github.com/gobley/gobley/issues/285 and some additional rules
-                // missing.
+                // missing, so for now just replicating these locally.
                 "proguard-rules.pro",
-                project(":bindings").layout.buildDirectory.file("generated/uniffi/androidMain/generated-proguard-rules.txt")
             )
         }
     }
