@@ -87,7 +87,15 @@ android {
     }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            proguardFiles(
+                // Default file with automatically generated optimization rules.
+                // Our own codebase doesn't use any hand written reflection so
+                // this should be enough by itself?
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+            )
         }
     }
     buildFeatures {
